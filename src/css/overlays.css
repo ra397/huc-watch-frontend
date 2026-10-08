@@ -1,0 +1,136 @@
+.overlay {
+    position: fixed;
+    z-index: 10;
+}
+
+.overlay-top-left {
+    top: var(--gap);
+    left: var(--gap);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.overlay-top-center {
+    top: var(--gap);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.overlay-top-right {
+    top: var(--gap);
+    right: var(--gap);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.overlay-bottom-left {
+    bottom: var(--bottom-clearance);
+    left: var(--gap);
+}
+
+.overlay-bottom-right {
+    bottom: var(--bottom-clearance);
+    right: var(--gap);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* ---- Icons ---- */
+
+.icon-group {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.icon-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Off: outlined */
+.icon-btn .icon-fill {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+.icon-btn .icon-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.icon-btn:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+}
+
+/* On: filled on an accent tile */
+.icon-btn.is-on {
+    background: var(--accent);
+    color: #fff;
+}
+
+.icon-btn.is-on .icon-fill {
+    fill: currentColor;
+}
+
+/* ---- Accumulation selector ---- */
+
+.period-selector {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.period-option {
+    min-width: 50px;
+    height: 34px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.period-option:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+}
+
+.period-option.is-active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(21, 82, 106, 0.4);
+}

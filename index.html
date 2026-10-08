@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>huc-watch</title>
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <!-- Top-left: Rainfall Graph icon and panel -->
+    <div class="overlay overlay-top-left">
+      <div class="icon-group">
+        <button type="button" id="icon-graph" class="icon-btn" aria-label="Rainfall graph" aria-pressed="false" title="Rainfall graph">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-fill" d="M4 20V11h4v9zM10 20V5h4v15zM16 20v-6h4v6z" />
+            <path class="icon-line" d="M3 20.5h18" />
+          </svg>
+        </button>
+      </div>
+
+      <section id="panel-graph" class="panel panel-graph" aria-labelledby="graph-title" hidden>
+        <header class="panel-header">
+          <div>
+            <h2 id="graph-title" class="panel-title">Rainfall</h2>
+            <p id="graph-description" class="panel-subtitle" hidden>Hourly rainfall accumulation over the past 24 hours</p>
+          </div>
+          <button type="button" class="panel-close" data-close aria-label="Close rainfall graph">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <p id="graph-message" class="panel-message"></p>
+        <div id="graph-chart" class="graph-chart" hidden></div>
+      </section>
+    </div>
+
+    <!-- Top-center: accumulation period selector -->
+    <div class="overlay overlay-top-center">
+      <div id="period-selector" class="period-selector" role="radiogroup" aria-label="Accumulation period"></div>
+    </div>
+
+    <!-- Top-right: User and Notification icons and their panels -->
+    <div class="overlay overlay-top-right">
+      <div class="icon-group">
+        <button type="button" id="icon-user" class="icon-btn" aria-label="Verify email" aria-pressed="false" title="Verify email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="icon-fill" cx="12" cy="8" r="4" />
+            <path class="icon-fill" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7z" />
+          </svg>
+        </button>
+        <button type="button" id="icon-notify" class="icon-btn" aria-label="Manage notifications" aria-pressed="false" title="Manage notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-fill" d="M12 3a6 6 0 0 0-6 6v4.2L4.3 16.6a.9.9 0 0 0 .8 1.4h13.8a.9.9 0 0 0 .8-1.4L18 13.2V9a6 6 0 0 0-6-6z" />
+            <path class="icon-line" d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0" />
+          </svg>
+        </button>
+      </div>
+
+      <section id="panel-verify" class="panel panel-verify" aria-labelledby="verify-title" hidden>
+        <header class="panel-header">
+          <h2 id="verify-title" class="panel-title">Verify your email to receive notifications</h2>
+          <button type="button" class="panel-close" data-close aria-label="Close email verification">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <div class="verify-email-row">
+          <input type="email" id="verify-email" class="text-input" placeholder="you@example.com"
+                 autocomplete="email" aria-label="Email address" aria-describedby="verify-email-error" />
+          <button type="button" id="verify-request" class="btn btn-secondary">Request Code</button>
+        </div>
+        <p id="verify-email-error" class="field-error" role="alert" hidden></p>
+        <p id="verify-request-error" class="field-error field-error-end" role="alert" hidden></p>
+        <div id="verify-code" class="code-inputs" role="group" aria-label="Verification code"></div>
+        <button type="button" id="verify-enter" class="btn btn-primary btn-block" disabled>Enter</button>
+      </section>
+
+      <section id="panel-notify" class="panel panel-notify" aria-labelledby="notify-title" hidden>
+        <header class="panel-header">
+          <h2 id="notify-title" class="panel-title">Managing notifications for <strong id="notify-email"></strong></h2>
+          <button type="button" class="panel-close" data-close aria-label="Close notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+
+        <div class="notify-list-wrap">
+          <p id="notify-list-message" class="panel-message"></p>
+          <ul id="notify-list" class="notify-list"></ul>
+        </div>
+
+        <div class="notify-add">
+          <p class="notify-selected"><span class="notify-label">Selected area</span><span id="notify-selected-text"></span></p>
+          <form id="notify-form" class="notify-form" novalidate hidden>
+            <label class="field">
+              <span class="field-label">Threshold (in)</span>
+              <input type="number" id="notify-threshold" class="text-input" step="0.01" min="0.01" max="393.70"
+                     value="2.5" aria-describedby="notify-threshold-error" />
+            </label>
+            <label class="field">
+              <span class="field-label">Accumulation period</span>
+              <select id="notify-period" class="select-input"></select>
+            </label>
+            <p id="notify-threshold-error" class="field-error" role="alert" hidden></p>
+            <div class="notify-form-actions">
+              <button type="button" id="notify-cancel" class="btn btn-secondary">Cancel</button>
+              <button type="submit" id="notify-submit" class="btn btn-primary">Submit</button>
+            </div>
+          </form>
+          <div class="notify-add-bar">
+            <button type="button" id="notify-add" class="btn-round" aria-label="Add notification">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <span>Show historical rainfall legend</span>
+          <input type="checkbox" id="historical-toggle" class="switch" role="switch" />
+        </label>
+      </section>
+    </div>
+
+    <!-- Bottom-left: Historical Precipitation Legend -->
+    <aside id="historical-legend" class="overlay overlay-bottom-left legend-card" aria-label="Historical precipitation" hidden></aside>
+
+    <!-- Bottom-right: main color legend -->
+    <aside id="main-legend" class="overlay overlay-bottom-right" aria-label="Rainfall legend"></aside>
+
+    <div id="toast-container"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

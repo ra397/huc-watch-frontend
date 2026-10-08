@@ -1,0 +1,171 @@
+:root {
+    --ink: #1c2730;
+    --ink-muted: #5b6b77;
+    --line: #d5dde3;
+    --surface: #ffffff;
+    --surface-muted: #f3f6f8;
+    --accent: #1d6a86;
+    --accent-strong: #15526a;
+    --accent-soft: #e3f0f5;
+    --danger: #b42318;
+    --danger-soft: #fdecea;
+    --radius: 10px;
+    --shadow: 0 4px 16px rgba(16, 32, 44, 0.16), 0 1px 3px rgba(16, 32, 44, 0.12);
+    --gap: 12px;
+    /* Room left for Google's logo and terms along the bottom edge */
+    --bottom-clearance: 30px;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #e9eef1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Keep the toasts clear of the accumulation selector */
+#toast-container {
+    top: 64px;
+}
+
+/* ---- Buttons ---- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:not(:disabled):hover {
+    background: var(--accent-strong);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.btn-secondary:not(:disabled):hover {
+    background: var(--surface-muted);
+}
+
+.btn-danger {
+    background: var(--surface);
+    border-color: #f1c4bf;
+    color: var(--danger);
+}
+
+.btn-danger:not(:disabled):hover {
+    background: var(--danger-soft);
+}
+
+.btn-small {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(16, 32, 44, 0.25);
+}
+
+.btn-round svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+.btn-round:not(:disabled):hover {
+    background: var(--accent-strong);
+}
+
+.btn-round:disabled {
+    background: #b9c6ce;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ---- Form fields ---- */
+
+.text-input,
+.select-input {
+    height: 34px;
+    min-width: 0;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    box-sizing: border-box;
+}
+
+.text-input:focus,
+.select-input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.text-input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.field-error {
+    margin: 6px 0 0;
+    color: var(--danger);
+    font-size: 12.5px;
+}
+
+.field-error-end {
+    text-align: right;
+}
