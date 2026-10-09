@@ -8,6 +8,7 @@ const SELECTED_OUTLINE = [20, 20, 20, 255];
 
 // HUC_12 -> [r, g, b, a]; features not in the map get no fill
 let fillColors = new Map();
+let fillVersion = 0;
 let selectedHuc = null;
 const clickCallbacks = [];
 
@@ -29,7 +30,7 @@ function buildLayers() {
         getFillColor: f => fillColors.get(f.properties.HUC_12) ?? NO_FILL,
         getLineColor: OUTLINE,
         lineWidthMinPixels: 1,
-        updateTriggers: { getFillColor: fillColors },
+        updateTriggers: { getFillColor: fillVersion },
         // onHover: info => {
         //     map.setOptions({ draggableCursor: info.object ? "pointer" : "grab" });
         //     if (info.object) console.log("hover", info.object.properties);
@@ -66,6 +67,7 @@ overlay.setMap(map);
 // colors: Map of HUC_12 -> [r, g, b, a]; HUCs left out are drawn without fill
 export function setFillColors(colors) {
     fillColors = colors;
+    fillVersion++;
     overlay.setProps({ layers: buildLayers() });
 }
 
