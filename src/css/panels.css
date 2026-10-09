@@ -113,9 +113,10 @@
 }
 
 /* ---- Notification management ---- */
-
-.panel-notify {
-    width: 400px;
+#notify-wrapper {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-start;
 }
 
 .panel-notify .panel-title strong {
@@ -139,12 +140,16 @@
 
 .notify-row {
     display: grid;
-    grid-template-columns: 1fr auto 52px auto;
+    grid-template-columns: 12ch 12ch 1fr auto;
     align-items: center;
-    gap: 10px;
     padding: 7px 0;
     border-bottom: 1px solid var(--surface-muted);
     font-variant-numeric: tabular-nums;
+}
+
+.notify-row > * {
+    width: 100%;
+    text-align: center;
 }
 
 .notify-row:last-child {
@@ -152,17 +157,16 @@
 }
 
 .notify-huc {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 13px;
+    font-size: 0.9em;
 }
 
 .notify-threshold {
-    text-align: right;
-    font-weight: 600;
+
 }
 
 .notify-period {
     color: var(--ink-muted);
+    justify-self: center;
 }
 
 .notify-add {
@@ -171,8 +175,9 @@
 
 .notify-selected {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
     margin: 0 0 10px;
 }
 

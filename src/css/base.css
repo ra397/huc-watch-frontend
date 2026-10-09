@@ -4,8 +4,8 @@
     --line: #d5dde3;
     --surface: #ffffff;
     --surface-muted: #f3f6f8;
-    --accent: #1d6a86;
-    --accent-strong: #15526a;
+    --accent: #ffcd00;
+    --accent-strong: #ffcd00;
     --accent-soft: #e3f0f5;
     --danger: #b42318;
     --danger-soft: #fdecea;
@@ -14,13 +14,6 @@
     --gap: 12px;
     /* Room left for Google's logo and terms along the bottom edge */
     --bottom-clearance: 30px;
-}
-
-body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 14px;
-    color: var(--ink);
-    background: #e9eef1;
 }
 
 [hidden] {
@@ -37,11 +30,6 @@ select {
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-
-/* Keep the toasts clear of the accumulation selector */
-#toast-container {
-    top: 64px;
 }
 
 /* ---- Buttons ---- */

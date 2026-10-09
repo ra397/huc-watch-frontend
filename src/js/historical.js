@@ -7,12 +7,12 @@ export const HISTORICAL_URL = '/historical.json';
 const TOGGLE_KEY = 'hucwatch.showHistoricalLegend';
 
 const LABELS = [
-    'Typical (1-year)',
-    'Uncommon (10-year)',
-    'Very Rare (50-year)',
-    'Extremely Rare (100-year)',
-    'Exceptional (500-year)',
-    'Extraordinary (1,000-year)',
+    'Typical',
+    'Uncommon',
+    'Very Rare',
+    'Extremely Rare',
+    'Exceptional',
+    'Extraordinary',
 ];
 
 const legend = document.getElementById('historical-legend');
@@ -64,9 +64,6 @@ function render() {
     const header = document.createElement('h2');
     header.className = 'legend-title';
     header.textContent = `HUC12: ${selected.huc12}`;
-    const subheader = document.createElement('p');
-    subheader.className = 'legend-subtitle';
-    subheader.textContent = `Accumulation interval: ${periodLabel(period)}`;
 
     let body;
     if (status === 'loading') {
@@ -80,7 +77,7 @@ function render() {
         } else {
             body = document.createElement('table');
             body.className = 'historical-table';
-            body.innerHTML = '<thead><tr><th scope="col">Legend label</th><th scope="col">Value (inches)</th></tr></thead>';
+            body.innerHTML = '<thead><tr><th scope="col">Severity</th><th scope="col">Accumulation (inches)</th></tr></thead>';
             const tbody = document.createElement('tbody');
             LABELS.forEach((label, i) => {
                 const value = Number(values[i]);
@@ -89,7 +86,7 @@ function render() {
             body.appendChild(tbody);
         }
     }
-    legend.replaceChildren(header, subheader, body);
+    legend.replaceChildren(header, body);
 }
 
 async function load() {

@@ -136,7 +136,7 @@ function renderForm() {
 
 function renderSelected() {
     const selected = getSelected();
-    selectedText.textContent = selected ? `${selected.huc12} — ${selected.name}` : NO_SELECTION_HINT;
+    selectedText.textContent = selected ? `${selected.huc12}` : NO_SELECTION_HINT;
     selectedText.classList.toggle('is-hint', !selected);
     addButton.disabled = !selected;
     addButton.title = selected ? 'Add a notification for this area' : NO_SELECTION_HINT;

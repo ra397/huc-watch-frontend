@@ -8,7 +8,7 @@ import { mmToInches, formatInches } from './units.js';
 
 const CHART_WIDTH = 488;
 const CHART_HEIGHT = 230;
-const BAR_COLOR = '#1d6a86';
+const BAR_COLOR = '#000';
 
 const title = document.getElementById('graph-title');
 const description = document.getElementById('graph-description');

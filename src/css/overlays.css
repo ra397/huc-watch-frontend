@@ -1,5 +1,5 @@
 .overlay {
-    position: fixed;
+    position: absolute;
     z-index: 10;
 }
 
@@ -13,8 +13,7 @@
 
 .overlay-top-center {
     top: var(--gap);
-    left: 50%;
-    transform: translateX(-50%);
+    left: 5%;
 }
 
 .overlay-top-right {
