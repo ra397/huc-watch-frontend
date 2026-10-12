@@ -1,11 +1,13 @@
-// Shared UI state: the accumulation period and the selected HUC.
+// Shared UI state: the accumulation period and the selected object (a HUC12 or a hydrostation).
 // Listeners are called after the value changes.
 
 export const PERIODS = [1, 3, 6, 12, 24];
 
 const state = {
     period: 1,
-    selected: null, // { huc12, name }
+    // { type: 'huc12' | 'hydrostation', name, label }: name is the HUC_12 code or the
+    // station's siteName, label is the HUC name or the station's town
+    selected: null,
 };
 
 const listeners = { period: [], selected: [] };

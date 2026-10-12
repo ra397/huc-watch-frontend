@@ -2,6 +2,7 @@ import { getPeriod, getSelected, onPeriodChange, onSelectedChange, periodLabel }
 import { isOpen, onPanelChange } from './panels.js';
 
 // Historical return-period values, keyed by HUC12 then accumulation period. Already in inches.
+// There are none for hydrostations.
 export const HISTORICAL_URL = '/historical.json';
 
 const TOGGLE_KEY = 'hucwatch.showHistoricalLegend';
@@ -63,15 +64,17 @@ function render() {
     const period = getPeriod();
     const header = document.createElement('h2');
     header.className = 'legend-title';
-    header.textContent = `HUC12: ${selected.huc12}`;
+    header.textContent = `${selected.type === 'hydrostation' ? 'Station' : 'HUC12'}: ${selected.name}`;
 
     let body;
-    if (status === 'loading') {
+    if (selected.type !== 'huc12') {
+        body = message('No historical data for this station.');
+    } else if (status === 'loading') {
         body = message('Loading historical data…');
     } else if (status === 'failed') {
         body = message('Historical data unavailable.');
     } else {
-        const values = historical[selected.huc12]?.[String(period)];
+        const values = historical[selected.name]?.[String(period)];
         if (!Array.isArray(values) || values.length < LABELS.length) {
             body = message('No historical data for this area.');
         } else {

@@ -1,6 +1,7 @@
 import { api } from './api.js';
 import { showToast } from './toast.js';
 import { setFillColors } from './huc12.js';
+import { cacheObjectIds } from './getObjectIds.js';
 import { getPeriod, onPeriodChange } from './state.js';
 import { colorIndexFor, millimetersDefaultColors } from './units.js';
 
@@ -13,7 +14,11 @@ let latestRequest = 0;
 async function refresh() {
     const period = getPeriod();
     const request = ++latestRequest;
-    const result = await api('GET', `/hucs/rainfall?hours=${period}`);
+    const result = await api('GET', `/objects/rainfall?type=huc12&hours=${period}`);
+
+    // Any successful response has the ids, whichever period it was for
+    cacheObjectIds('huc12', result.data?.objects);
+
     if (request !== latestRequest || period !== getPeriod()) return;
 
     if (result.error) {
@@ -22,13 +27,14 @@ async function refresh() {
     }
 
     const colors = new Map();
-    const { latest_timestamp, hucs } = result.data ?? {};
-    if (latest_timestamp !== null && Array.isArray(hucs)) {
-        for (const { huc12, accumulation_mm } of hucs) {
+    const { latest_timestamp, objects } = result.data ?? {};
+    if (latest_timestamp !== null && Array.isArray(objects)) {
+        // name is the HUC_12 code
+        for (const { name, accumulation_mm } of objects) {
             const index = typeof accumulation_mm === 'number' ? colorIndexFor(accumulation_mm) : -1;
             if (index < 0) continue;
             const [r, g, b] = millimetersDefaultColors[index];
-            colors.set(huc12, [r, g, b, FILL_ALPHA]);
+            colors.set(name, [r, g, b, FILL_ALPHA]);
         }
     }
     setFillColors(colors);

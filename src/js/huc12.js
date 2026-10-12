@@ -38,7 +38,7 @@ function buildLayers() {
         onClick: info => {
             if (!info.object) return;
             const { HUC_12, HU_12_NAME } = info.object.properties;
-            clickCallbacks.forEach(cb => cb({ huc12: HUC_12, name: HU_12_NAME }));
+            clickCallbacks.forEach(cb => cb({ type: 'huc12', name: HUC_12, label: HU_12_NAME }));
         },
     });
 
@@ -71,12 +71,13 @@ export function setFillColors(colors) {
     overlay.setProps({ layers: buildLayers() });
 }
 
+// HUC_12 code to outline, or null for none
 export function setSelectedHuc(huc12) {
     selectedHuc = huc12;
     overlay.setProps({ layers: buildLayers() });
 }
 
-// cb receives { huc12, name } for the clicked feature
+// cb receives { type: 'huc12', name: HUC_12, label: HU_12_NAME } for the clicked feature
 export function onHucClick(cb) {
     clickCallbacks.push(cb);
 }

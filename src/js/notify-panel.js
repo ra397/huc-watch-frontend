@@ -4,11 +4,13 @@ import { getSession } from './session.js';
 import { isOpen, onPanelChange } from './panels.js';
 import { PERIODS, getPeriod, setPeriod, getSelected, onPeriodChange, onSelectedChange } from './state.js';
 import { formatMmAsInches, inchesToMm } from './units.js';
+import { getObjectId } from './getObjectIds.js';
 
 const DEFAULT_THRESHOLD = '2.5';
 const MIN_THRESHOLD_IN = 0.01;
 const MAX_THRESHOLD_IN = 393.70;
-const NO_SELECTION_HINT = 'Click an area on the map to add a notification';
+const NO_SELECTION_HINT = 'Click an area or a station on the map to add a notification';
+const TYPES = ['huc12', 'hydrostation'];
 
 const emailEl = document.getElementById('notify-email');
 const listEl = document.getElementById('notify-list');
@@ -49,7 +51,7 @@ function renderList() {
 
         const huc = document.createElement('span');
         huc.className = 'notify-huc';
-        huc.textContent = n.huc12;
+        huc.textContent = n.name;
 
         const threshold = document.createElement('span');
         threshold.className = 'notify-threshold';
@@ -64,7 +66,7 @@ function renderList() {
         del.className = 'btn btn-danger btn-small';
         del.textContent = 'Delete';
         del.disabled = deletesInFlight.has(n.id);
-        del.setAttribute('aria-label', `Delete notification for ${n.huc12}`);
+        del.setAttribute('aria-label', `Delete notification for ${n.name}`);
         del.addEventListener('click', () => deleteNotification(n.id));
 
         li.append(huc, threshold, period, del);
@@ -136,10 +138,12 @@ function renderForm() {
 
 function renderSelected() {
     const selected = getSelected();
-    selectedText.textContent = selected ? `${selected.huc12}` : NO_SELECTION_HINT;
+    selectedText.textContent = selected ? selected.name : NO_SELECTION_HINT;
     selectedText.classList.toggle('is-hint', !selected);
     addButton.disabled = !selected;
-    addButton.title = selected ? 'Add a notification for this area' : NO_SELECTION_HINT;
+    addButton.title = selected
+        ? `Add a notification for this ${selected.type === 'hydrostation' ? 'station' : 'area'}`
+        : NO_SELECTION_HINT;
     renderForm();
 }
 
@@ -150,7 +154,9 @@ function hideForm() {
 function isNotification(data) {
     return data !== null && typeof data === 'object'
         && typeof data.id === 'number' && Number.isFinite(data.id)
-        && typeof data.huc12 === 'string' && /^\d{12}$/.test(data.huc12)
+        && Number.isInteger(data.object_id) && data.object_id > 0
+        && typeof data.name === 'string'
+        && TYPES.includes(data.type)
         && typeof data.threshold === 'number' && Number.isFinite(data.threshold)
         && Number.isInteger(data.accumulation_period);
 }
@@ -160,8 +166,15 @@ async function submit() {
     if (submitInFlight || thresholdProblem() || !selected) return;
     submitInFlight = true;
     renderForm();
+    const objectId = await getObjectId(selected.type, selected.name);
+    if (objectId === null) {
+        submitInFlight = false;
+        renderForm();
+        showToast("Couldn't add the notification, please try again.");
+        return;
+    }
     const result = await authApi('POST', '/notifications', {
-        huc12: selected.huc12,
+        object_id: objectId,
         threshold: inchesToMm(Number(thresholdInput.value)),
         accumulation_period: Number.parseInt(periodSelect.value, 10),
     });

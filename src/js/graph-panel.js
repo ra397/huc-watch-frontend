@@ -5,6 +5,7 @@ import { showToast } from './toast.js';
 import { isOpen, onPanelChange } from './panels.js';
 import { getSelected, onSelectedChange } from './state.js';
 import { mmToInches, formatInches } from './units.js';
+import { getObjectId } from './getObjectIds.js';
 
 const CHART_WIDTH = 488;
 const CHART_HEIGHT = 230;
@@ -140,18 +141,27 @@ async function load() {
     if (!selected) {
         title.textContent = 'Rainfall';
         description.hidden = true;
-        showMessage('Click an area on the map to see its rainfall.');
+        showMessage('Click an area or a station on the map to see its rainfall.');
         return;
     }
 
-    title.textContent = `${selected.huc12} — ${selected.name}`;
+    title.textContent = `${selected.name} — ${selected.label}`;
     description.hidden = false;
     showMessage('Loading rainfall…');
 
     const request = ++latestRequest;
-    const result = await api('GET', `/hucs/${encodeURIComponent(selected.huc12)}/rainfall`);
-    // Drop responses for a HUC that's no longer selected, or a panel that has closed
-    if (request !== latestRequest || getSelected() !== selected || !isOpen('graph')) return;
+    // Drop responses for an object that's no longer selected, or a panel that has closed
+    const isStale = () => request !== latestRequest || getSelected() !== selected || !isOpen('graph');
+
+    const id = await getObjectId(selected.type, selected.name);
+    if (isStale()) return;
+    if (id === null) {
+        showMessage("Couldn't load rainfall data.");
+        return;
+    }
+
+    const result = await api('GET', `/objects/${encodeURIComponent(id)}/rainfall`);
+    if (isStale()) return;
 
     if (result.error) {
         showToast(result.error.message);
@@ -159,7 +169,7 @@ async function load() {
         return;
     }
     if (!Array.isArray(result.data) || result.data.length === 0) {
-        showMessage('No rainfall data available for this area.');
+        showMessage(`No rainfall data available for this ${selected.type === 'hydrostation' ? 'station' : 'area'}.`);
         return;
     }
     drawChart(result.data);

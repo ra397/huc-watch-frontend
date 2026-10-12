@@ -1,5 +1,6 @@
 import { onHucClick, setSelectedHuc } from './js/huc12.js';
-import { setSelected } from './js/state.js';
+import { onStationClick, setSelectedStation } from './js/hydrostations.js';
+import { setSelected, onSelectedChange } from './js/state.js';
 import { onNotVerified } from './js/api.js';
 import { isLoggedIn } from './js/session.js';
 import { isOpen, openPanel, closePanel, togglePanel } from './js/panels.js';
@@ -11,9 +12,12 @@ import './js/graph-panel.js';
 import './js/notify-panel.js';
 import './js/historical.js';
 
-onHucClick(selected => {
-    setSelectedHuc(selected.huc12);
-    setSelected(selected);
+// HUC12s and hydrostations share one selection: highlighting either clears the other
+onHucClick(setSelected);
+onStationClick(setSelected);
+onSelectedChange(selected => {
+    setSelectedHuc(selected?.type === 'huc12' ? selected.name : null);
+    setSelectedStation(selected?.type === 'hydrostation' ? selected.name : null);
 });
 
 document.getElementById('icon-graph').addEventListener('click', () => togglePanel('graph'));
