@@ -13,7 +13,7 @@
 
 .overlay-top-center {
     top: var(--gap);
-    left: 5%;
+    left: 100px;
 }
 
 .overlay-top-right {
