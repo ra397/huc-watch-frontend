@@ -41,3 +41,8 @@ onNotVerified(() => {
     closePanel('notify');
     openVerifyPanel({ fromNotifications: true });
 });
+
+const { createLSRLayer } = await import('./js/localStormReport.js');
+const lsr = await createLSRLayer(map);
+const today = new Date().toISOString().split('T')[0]; // yyyy-mm-dd format
+lsr.showDate(today);
