@@ -27,10 +27,20 @@ function inchLabel(mm) {
 
 const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>';
 
+const LEGEND_STEPS = 7;
+
+function legendIndices(count, steps) {
+    if (count <= steps) return [...Array(count).keys()];
+    return Array.from({ length: steps }, (_, k) => Math.round(k * (count - 1) / (steps - 1)));
+}
+
+const lastIndex = millimetersThresholds.length - 1;
+
 // Highest values on top
-const swatches = millimetersThresholds.map((mm, i) => {
+const swatches = legendIndices(millimetersThresholds.length, LEGEND_STEPS).map(i => {
+    const mm = millimetersThresholds[i];
     const [r, g, b] = millimetersDefaultColors[i];
-    const label = i === millimetersThresholds.length - 1 ? `${inchLabel(mm)}+` : inchLabel(mm);
+    const label = i === lastIndex ? `${inchLabel(mm)}+` : inchLabel(mm);
     return `<li><span class="legend-swatch" style="background: rgba(${r}, ${g}, ${b}, 0.7)"></span><span>${label}</span></li>`;
 }).reverse().join('');
 
