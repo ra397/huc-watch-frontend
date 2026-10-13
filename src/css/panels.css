@@ -68,10 +68,6 @@
 
 /* ---- Email verification ---- */
 
-.panel-verify {
-    width: 340px;
-}
-
 .verify-email-row {
     display: flex;
     gap: 8px;

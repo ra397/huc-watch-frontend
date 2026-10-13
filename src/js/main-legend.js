@@ -48,8 +48,8 @@ container.innerHTML = `
     <div class="legend-card main-legend-card">
         <header class="legend-header">
             <div>
-                <h2 class="legend-title">Rainfall (in)</h2>
-                <p class="legend-subtitle" id="main-legend-subtitle"></p>
+                <h2 class="legend-title">Rainfall</h2>
+                <p class="legend-subtitle" id="main-legend-subtitle">Inches</p>
             </div>
             <button type="button" class="legend-fold" aria-expanded="true" aria-controls="main-legend-scale"
                     aria-label="Hide legend" title="Hide legend">${chevron}</button>
@@ -75,10 +75,4 @@ function setFolded(folded, { focus = false } = {}) {
 container.querySelector('.legend-fold').addEventListener('click', () => setFolded(true, { focus: true }));
 tab.addEventListener('click', () => setFolded(false, { focus: true }));
 
-function renderSubtitle() {
-    subtitle.textContent = `Past ${periodLabel(getPeriod())}`;
-}
-
-onPeriodChange(renderSubtitle);
-renderSubtitle();
 setFolded(readFolded());
