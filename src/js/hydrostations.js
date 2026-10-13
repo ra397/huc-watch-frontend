@@ -10,6 +10,7 @@ const SELECTED_STYLE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" heigh
 
 const clickCallbacks = [];
 const towns = new Map(); // siteName -> town
+let visible = true;
 
 // Marker ids are the station's siteName, which is also its object name in the API
 const markers = new Markers(map, {
@@ -39,12 +40,20 @@ async function load() {
         list.push({ id: siteName, lat: loc.lat, lng: loc.lng });
     }
     markers.add(list);
+    // Hidden before the stations arrived
+    if (!visible) markers.hideAll();
 }
 
 // siteName of the station to highlight, or null for none
 export function setSelectedStation(siteName) {
     if (siteName === null) markers.reset();
     else markers.select(siteName);
+}
+
+export function setStationsVisible(isVisible) {
+    visible = isVisible;
+    if (visible) markers.showAll();
+    else markers.hideAll();
 }
 
 // cb receives { type: 'hydrostation', name: siteName, label: town } for the clicked station

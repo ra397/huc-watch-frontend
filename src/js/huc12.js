@@ -10,6 +10,7 @@ const SELECTED_OUTLINE = [20, 20, 20, 255];
 let fillColors = new Map();
 let fillVersion = 0;
 let selectedHuc = null;
+let visible = true;
 const clickCallbacks = [];
 
 const tileProps = {
@@ -26,6 +27,7 @@ function buildLayers() {
     const fill = new MVTLayer({
         ...tileProps,
         id: "iowa-huc12",
+        visible,
         pickable: true,                          // required for tooltips
         getFillColor: f => fillColors.get(f.properties.HUC_12) ?? NO_FILL,
         getLineColor: OUTLINE,
@@ -46,6 +48,7 @@ function buildLayers() {
     const selection = new MVTLayer({
         ...tileProps,
         id: "iowa-huc12-selection",
+        visible,
         filled: false,
         getLineColor: f => f.properties.HUC_12 === selectedHuc ? SELECTED_OUTLINE : NO_FILL,
         getLineWidth: f => f.properties.HUC_12 === selectedHuc ? 3 : 0,
@@ -74,6 +77,11 @@ export function setFillColors(colors) {
 // HUC_12 code to outline, or null for none
 export function setSelectedHuc(huc12) {
     selectedHuc = huc12;
+    overlay.setProps({ layers: buildLayers() });
+}
+
+export function setHucVisible(isVisible) {
+    visible = isVisible;
     overlay.setProps({ layers: buildLayers() });
 }
 

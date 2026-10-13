@@ -24,6 +24,12 @@
     align-items: flex-end;
 }
 
+.overlay-center-left {
+    top: 55%;
+    left: var(--gap);
+    transform: translateY(-50%);
+}
+
 .overlay-bottom-left {
     bottom: var(--bottom-clearance);
     left: var(--gap);
