@@ -9,7 +9,7 @@ import { getObjectId } from './getObjectIds.js';
 
 const CHART_WIDTH = 488;
 const CHART_HEIGHT = 230;
-const BAR_COLOR = '#000';
+const BAR_COLOR = '#868686';
 
 const title = document.getElementById('graph-title');
 const description = document.getElementById('graph-description');
@@ -81,7 +81,7 @@ function drawChart(apiPoints) {
     // The API sends newest first; the chart reads left to right from the oldest
     const points = [...apiPoints].reverse().map(p => ({
         date: new Date(p.timestamp),
-        inches: typeof p.mean_rain_mm === 'number' ? mmToInches(p.mean_rain_mm) : null,
+        inches: typeof p.rain_mm === 'number' ? mmToInches(p.rain_mm) : null,
     }));
     const xs = points.map((_, i) => i);
     const ys = points.map(p => p.inches);
