@@ -34,8 +34,6 @@ function legendIndices(count, steps) {
     return Array.from({ length: steps }, (_, k) => Math.round(k * (count - 1) / (steps - 1)));
 }
 
-const lastIndex = millimetersThresholds.length - 1;
-
 // Highest values on top
 const swatches = legendIndices(millimetersThresholds.length, LEGEND_STEPS).map(i => {
     const mm = millimetersThresholds[i];

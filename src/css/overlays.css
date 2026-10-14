@@ -25,7 +25,7 @@
 }
 
 .overlay-center-left {
-    top: 55%;
+    top: 52.5%;
     left: var(--gap);
     transform: translateY(-50%);
 }
