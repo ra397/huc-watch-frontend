@@ -5,8 +5,23 @@ import { showToast } from './toast.js';
 // Proxied to https://hydroiowa.org, which doesn't send CORS headers
 const STATIONS_URL = '/hydroiowa/api/network/hydrostation';
 
-const STYLE = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#ffcd00" stroke="black" stroke-width="3" viewBox="0 0 24 24"><path d="M1 1h22v22H1z"/></svg>';
-const SELECTED_STYLE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#ff6a00" stroke="black" stroke-width="3" viewBox="0 0 24 24"><path d="M1 1h22v22H1z"/></svg>';
+const SIZE = 40;
+
+const STYLE = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 40 40">
+    <rect x="14.5" y="14.5" width="11" height="11" fill="#ffcd00" stroke="black" stroke-width="1.5"/>
+</svg>`;
+
+const SELECTED_STYLE = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="7" fill="#fdb32d" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="20" cy="20" r="8" fill="none" stroke="#383a36" stroke-width="1.5">
+        <animate attributeName="r" from="8" to="19" dur="2s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.8" to="0" dur="2s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="20" cy="20" r="8" fill="none" stroke="#383a36" stroke-width="1.5">
+        <animate attributeName="r" from="8" to="19" dur="2s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.8" to="0" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+</svg>`;
 
 const clickCallbacks = [];
 const towns = new Map(); // siteName -> town
