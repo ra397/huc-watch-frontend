@@ -40,8 +40,9 @@ const lastIndex = millimetersThresholds.length - 1;
 const swatches = legendIndices(millimetersThresholds.length, LEGEND_STEPS).map(i => {
     const mm = millimetersThresholds[i];
     const [r, g, b] = millimetersDefaultColors[i];
-    const label = i === lastIndex ? `${inchLabel(mm)}+` : inchLabel(mm);
-    return `<li><span class="legend-swatch" style="background: rgba(${r}, ${g}, ${b}, 0.7)"></span><span>${label}</span></li>`;
+    // const label = i === lastIndex ? `${inchLabel(mm)}+` : inchLabel(mm);
+    const label = i === 0 ? '' : inchLabel(mm);
+    return `<li><span class="legend-swatch" style="background: rgba(${r}, ${g}, ${b}, 0.7)"></span><span class="main-legend-label">${label}</span></li>`;
 }).reverse().join('');
 
 container.innerHTML = `
